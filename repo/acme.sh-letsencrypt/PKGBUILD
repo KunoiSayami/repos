@@ -3,7 +3,7 @@
 # Contributor: Gavin Lloyd <gavinhungry@gmail.com>
 
 pkgname=acme.sh-letsencrypt
-pkgver=3.1.7
+pkgver=3.1.8
 pkgrel=1
 pkgdesc='An ACME Shell script, an acme client alternative to certbot, but we use letsencrypt by default'
 arch=('any')
@@ -13,7 +13,7 @@ depends=('bash')
 optdepends=('socat: for standalone mode'
             'oath-toolkit: Used to compute the OTP for some DNS providers')
 source=("acme.sh-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('8a64462196fc0743ef726ee984b07dbe2568474834cc55a1371050db28dca492bff62c7a0027e6725a4538067a7d1f570a14c6d72f4b4b1aa82cc11a10ec197e')
+sha512sums=('f901339f089da02e310889f971d71a4f5af84e6012d427249a7b15d3555649363554bff8866f3db56871ec0fb5d8ba95aa815a750ffa0966840e8b0c94925c16')
 
 provides=('acme.sh')
 conflicts=('acme.sh')
