@@ -1,0 +1,3 @@
+google-chrome
+rscode
+visual-studio-code-bin
