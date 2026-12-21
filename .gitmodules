@@ -52,3 +52,6 @@
 [submodule "repo/prismlauncher"]
 	path = repo/prismlauncher
 	url = https://aur.archlinux.org/prismlauncher.git
+[submodule "repo/visual-studio-code-bin"]
+	path = repo/visual-studio-code-bin
+	url = https://aur.archlinux.org/visual-studio-code-bin.git

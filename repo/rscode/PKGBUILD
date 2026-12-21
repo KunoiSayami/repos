@@ -1,0 +1,22 @@
+pkgname=rscode
+pkgver=1.151.0.5
+pkgrel=1
+pkgdesc="Visual Studio Code rebuilt in Rust with GPUI"
+arch=(x86_64 aarch64)
+url="https://github.com/rokartur/rscode"
+license=(Apache-2.0)
+depends=(alsa-lib ca-certificates cairo curl dbus fontconfig freetype2 glib2
+         glibc gtk3 krb5 libsecret libx11 libxcb libxkbcommon libxkbcommon-x11
+         libxkbfile openssl sqlite vulkan-icd-loader wayland webkit2gtk-4.1
+         xdg-utils zstd)
+conflicts=(rscode-bin)
+options=(!strip !debug)
+_source="$url/releases/download/v$pkgver/RSCode-$pkgver-linux"
+source_x86_64=("$_source-x64.pacman")
+source_aarch64=("$_source-arm64.pacman")
+sha256sums_x86_64=('ce6a1cd2d684a93a0ba471bd022bbe6b72448beec6f678d86a196554e9538c04')
+sha256sums_aarch64=('a4acfd8ab86c60e1eac71a2551400c78d4b067ad8764ddda940bca330be9bd85')
+
+package() {
+    cp -a "$srcdir/usr" "$pkgdir/"
+}

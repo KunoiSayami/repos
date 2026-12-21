@@ -6,6 +6,37 @@ on:
   workflow_dispatch:
 
 jobs:
+  update-rscode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update RSCode from upstream pacman releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release=$(gh release view --repo rokartur/rscode --json tagName,assets)
+          version=$(jq -r '.tagName | ltrimstr("v")' <<< "$release")
+          [[ $version =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          recipe=repo/rscode/PKGBUILD
+          if grep -Fxq "pkgver=$version" "$recipe"; then exit 0; fi
+          for arch in x86_64 aarch64; do
+            platform=x64
+            if [[ $arch == aarch64 ]]; then platform=arm64; fi
+            name="RSCode-$version-linux-$platform.pacman"
+            digest=$(jq -er --arg name "$name" '.assets[] | select(.name == $name) | .digest' <<< "$release")
+            [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+            sed -i "s/^sha256sums_$arch=.*/sha256sums_$arch=('${digest#sha256:}')/" "$recipe"
+          done
+          sed -i "s/^pkgver=.*/pkgver=$version/; s/^pkgrel=.*/pkgrel=1/" "$recipe"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$recipe"
+          git commit -m "feat(pkg): Update rscode to $version"
+          git push || (git pull --rebase && git push)
+
   update-sing-box-beta-bin:
     name: Update sing-box-beta-bin
     runs-on: ubuntu-latest
