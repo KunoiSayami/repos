@@ -3,7 +3,7 @@
 # source: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=sing-box-beta-bin
 
 pkgname="sing-box-beta-bin"
-_pkgver="1.15.0-beta.5"
+_pkgver="1.15.0-beta.6"
 pkgver="${_pkgver/-/\~}"
 pkgrel="1"
 pkgdesc="The universal proxy platform (beta binary version)."
@@ -15,11 +15,11 @@ _git_url="https://github.com/SagerNet/sing-box"
 license=("GPL-3.0-or-later")
 backup=("etc/sing-box/config.json")
 source_x86_64=("sing-box_${_pkgver}_linux_x86_64.pkg.tar.zst::$_git_url/releases/download/v$_pkgver/sing-box_${_pkgver}_linux_x86_64.pkg.tar.zst")
-source_armv7h=("sing-box_${_pkgver}_linux_armv7h.pkg.tar.zst::$_git_url/releases/download/v$_pkgver/sing-box_${_pkgver}_linux_armv7hl.pkg.tar.zst")
+source_armv7h=("sing-box_${_pkgver}_linux_armv7h.pkg.tar.zst::$_git_url/releases/download/v$_pkgver/sing-box_${_pkgver}_linux_armv7h.pkg.tar.zst")
 source_aarch64=("sing-box_${_pkgver}_linux_aarch64.pkg.tar.zst::$_git_url/releases/download/v$_pkgver/sing-box_${_pkgver}_linux_aarch64.pkg.tar.zst")
-sha256sums_x86_64=("1f8f4bbd81faa17a606bdcd9e447539645629aed9529272db552bcea82fa04a8")
-sha256sums_armv7h=("79627a69cb7beef2c80f7c463c4b26e010421e058eca0a7a5e4d12122b57c9f9")
-sha256sums_aarch64=("03db5b55b1b1c5dcaa5322902bce396e36b565897a4529b1103187285499db36")
+sha256sums_x86_64=("014a71915a48280a011196b8ae9d23a613da68b0b58bc8646eaf8f455a9e7573")
+sha256sums_armv7h=("98e7f14674619620b26d55073ad1bfbcccd6ebede2f25fc0ac2593a144f8a64d")
+sha256sums_aarch64=("2fe81359aed3ef9679da33780af1fde9df677d7ccd2bee56ff7a6660396dc4fe")
 noextract=("${source_x86_64[@]%%::*}" "${source_armv7h[@]%%::*}" "${source_aarch64[@]%%::*}")
 
 package() {

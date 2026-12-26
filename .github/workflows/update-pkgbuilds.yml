@@ -73,12 +73,10 @@ jobs:
           GIT_URL: https://github.com/SagerNet/sing-box
         run: |
           for ARCH in x86_64 aarch64 armv7h; do
-            # upstream uses armv7hl in filenames for armv7h
-            FILE_ARCH="$ARCH"
-            [ "$ARCH" = "armv7h" ] && FILE_ARCH="armv7hl"
-            FILE="sing-box_${VERSION}_linux_${FILE_ARCH}.pkg.tar.zst"
+            FILE="sing-box_${VERSION}_linux_${ARCH}.pkg.tar.zst"
             URL="$GIT_URL/releases/download/v${VERSION}/$FILE"
-            wget -q "$URL" -O "$FILE"
+            echo "Downloading $FILE"
+            curl -fsSL "$URL" -o "$FILE"
             SUM=$(sha256sum "$FILE" | awk '{print $1}')
             echo "sum_${ARCH}=$SUM" >> "$GITHUB_OUTPUT"
             rm "$FILE"
