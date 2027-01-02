@@ -1,2 +1,4 @@
-bun
+cargo
+pnpm
+zig
 zstd
